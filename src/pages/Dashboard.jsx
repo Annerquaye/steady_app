@@ -18,6 +18,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { usePlan } from '@/lib/planAccess';
 import FeatureLock from '@/components/FeatureLock';
 import AdvancedAnalytics from '@/components/dashboard/AdvancedAnalytics';
+import { loadDashboardProfiles, loadOwnDashboardRecords } from '@/components/reviewer/reviewerProfile';
 import { dummyProfile, dummyUrges, dummyJournals } from '@/components/dashboard/screenshotDummyData';
 
 // ╔══════════════════════════════════════════════════════╗
@@ -57,7 +58,7 @@ export default function Dashboard() {
 
   const { data: profiles, isLoading: loadingProfile, isFetched: profileFetched } = useQuery({
     queryKey: ['userProfile'],
-    queryFn: () => base44.entities.UserProfile.list(),
+    queryFn: loadDashboardProfiles,
     initialData: USE_DUMMY_DATA ? [dummyProfile] : [],
     staleTime: 0,
     enabled: !USE_DUMMY_DATA,
@@ -67,14 +68,14 @@ export default function Dashboard() {
 
   const { data: urges, isLoading: loadingUrges } = useQuery({
     queryKey: ['urges'],
-    queryFn: () => base44.entities.UrgeLog.list('-created_date', 100),
+    queryFn: () => loadOwnDashboardRecords('UrgeLog', 100),
     enabled: !!profile && !USE_DUMMY_DATA,
     staleTime: 0,
   });
 
   const { data: journals, isLoading: loadingJournals } = useQuery({
     queryKey: ['journals'],
-    queryFn: () => base44.entities.JournalEntry.list('-created_date', 100),
+    queryFn: () => loadOwnDashboardRecords('JournalEntry', 100),
     enabled: !!profile && !USE_DUMMY_DATA,
     staleTime: 0,
   });

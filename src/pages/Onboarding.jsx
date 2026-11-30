@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { notifyNewPartners } from '@/lib/partnerNotifications';
 import { saveGuestOnboarding } from '@/lib/guestOnboarding';
+import { isSupportReviewAccount } from '@/components/reviewer/reviewerProfile';
 import { queryClientInstance } from '@/lib/query-client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -212,9 +213,12 @@ export default function Onboarding() {
 
   useEffect(() => {
     base44.auth.isAuthenticated()
-      .then(authed => setIsGuest(!authed))
+      .then(async authed => {
+        setIsGuest(!authed);
+        if (authed && await isSupportReviewAccount(await base44.auth.me())) navigate('/', { replace: true });
+      })
       .catch(() => setIsGuest(true));
-  }, []);
+  }, [navigate]);
 
   const set = (field, val) => setData(prev => ({ ...prev, [field]: val }));
 
