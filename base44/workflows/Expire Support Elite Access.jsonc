@@ -1,0 +1,46 @@
+{
+  "description": "Ends the one-year complimentary support Elite grant.",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "expire_support_elite_access",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "expire_access": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "expireSupportElite",
+            "args": {
+              "subscription_id": "6b0cdbc77e34376538e0be6a"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "End support Elite access"
+          }
+        }
+      }
+    ]
+  },
+  "name": "Expire Support Elite Access",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "one_time",
+      "cron_expression": null,
+      "one_time_date": "2027-11-30T02:13:28Z",
+      "timezone": "UTC",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  }
+}

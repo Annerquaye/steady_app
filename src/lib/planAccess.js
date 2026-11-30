@@ -19,15 +19,21 @@ export const FEATURE_INFO = {
   advanced_analytics: { label: 'Deep Behavioral Analytics', minPlan: 'elite' },
 };
 
+export async function loadOwnSubscription() {
+  const user = await base44.auth.me();
+  return base44.entities.Subscription.filter({ email: user.email }, '-created_date', 1);
+}
+
 export function usePlan() {
   const { data: subscriptions, isLoading } = useQuery({
     queryKey: ['subscriptions'],
-    queryFn: () => base44.entities.Subscription.list('-created_date', 1),
+    queryFn: loadOwnSubscription,
     initialData: [],
   });
 
   const sub = subscriptions?.[0];
-  const active = sub && (sub.status === 'active' || sub.status === 'trialing');
+  const expiredSupportGrant = sub?.description === 'Complimentary support Elite access' && (!sub.current_period_end || new Date(sub.current_period_end).getTime() <= Date.now());
+  const active = sub && !expiredSupportGrant && (sub.status === 'active' || sub.status === 'trialing');
   const plan = active ? sub.plan : 'starter';
   const tierLevel = active ? (TIER_LEVELS[sub.plan] || 1) : 1;
 

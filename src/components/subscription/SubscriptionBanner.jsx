@@ -5,6 +5,7 @@ import { differenceInDays } from 'date-fns';
 import { Zap, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { loadOwnSubscription } from '@/lib/planAccess';
 
 export default function SubscriptionBanner() {
   const navigate = useNavigate();
@@ -20,7 +21,7 @@ export default function SubscriptionBanner() {
 
   const { data: subscriptions } = useQuery({
     queryKey: ['subscriptions'],
-    queryFn: () => base44.entities.Subscription.list('-created_date', 1),
+    queryFn: loadOwnSubscription,
     initialData: [],
   });
 

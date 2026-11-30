@@ -11,7 +11,7 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger
 } from '@/components/ui/alert-dialog';
 import { Users, Shield, Trash2, LogOut, ChevronRight, Eye, CreditCard, Zap, RefreshCw } from 'lucide-react';
-import { usePlan } from '@/lib/planAccess';
+import { usePlan, loadOwnSubscription } from '@/lib/planAccess';
 import FeatureLock from '@/components/FeatureLock';
 import PartnerList from '@/components/settings/PartnerList';
 import AppearanceSetting from '@/components/settings/AppearanceSetting';
@@ -34,7 +34,7 @@ export default function Settings() {
 
   const { data: subscriptions } = useQuery({
     queryKey: ['subscriptions'],
-    queryFn: () => base44.entities.Subscription.list('-created_date', 1),
+    queryFn: loadOwnSubscription,
     initialData: [],
   });
 
