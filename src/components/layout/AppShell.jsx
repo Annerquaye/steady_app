@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, BookHeart, Shield, MessageCircle, Settings, Flame, Sprout } from 'lucide-react';
+import { LayoutDashboard, BookHeart, Shield, MessageCircle, Settings, Flame } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import SubscriptionBanner from '@/components/subscription/SubscriptionBanner';
 import NotificationBell from '@/components/notifications/NotificationBell';
@@ -22,9 +22,7 @@ const scrollPositions = {};
 function BrandMark({ className }) {
   return (
     <Link to="/" className={cn('flex items-center gap-2 select-none', className)} aria-label="Recorva home">
-      <span className="w-8 h-8 rounded-xl bg-primary text-primary-foreground grid place-items-center shadow-soft">
-        <Sprout className="w-[18px] h-[18px]" />
-      </span>
+      <img src="https://media.base44.com/images/public/6a20baed8fdb785fe59d2daa/ddec82ebf_Steady.jpeg" alt="" className="w-8 h-8 rounded-xl object-cover shadow-soft" />
       <span className="font-heading font-bold text-[17px] tracking-tight">Recorva</span>
     </Link>
   );
