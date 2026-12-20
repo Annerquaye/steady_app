@@ -372,6 +372,12 @@ export default function Onboarding() {
                   </div>
                 ))}
               </div>
+              {isGuest && (
+                <p className="text-sm text-muted-foreground">
+                  Already have an account?{' '}
+                  <Link to="/login" className="text-primary font-medium hover:underline">Log in</Link>
+                </p>
+              )}
             </div>
           )}
 
