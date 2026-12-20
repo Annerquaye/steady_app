@@ -16,6 +16,7 @@ import AppShell from '@/components/layout/AppShell';
 import Dashboard from '@/pages/Dashboard';
 import Onboarding from '@/pages/Onboarding';
 import ClaimOnboarding from '@/pages/ClaimOnboarding';
+import SaveProgress from '@/pages/SaveProgress';
 import UrgeEmergency from '@/pages/UrgeEmergency';
 import Journal from '@/pages/Journal';
 import Coach from '@/pages/Coach';
@@ -71,11 +72,19 @@ const AuthenticatedApp = () => {
         <Route path="/oauth/consent" element={<OAuthConsent />} />
         <Route path="/onboarding" element={<Onboarding />} />
         <Route path="/onboarding/claim" element={<ClaimOnboarding />} />
+        <Route path="/onboarding/save" element={<SaveProgress />} />
         <Route path="/support" element={<Support />} />
         <Route path="/privacy" element={<PrivacyPolicy />} />
         <Route path="/terms" element={<TermsOfService />} />
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/checkout" element={<Checkout />} />
+
+        {/* Home: signed-in users see the dashboard; new visitors start with onboarding */}
+        <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/onboarding" replace />} />}>
+          <Route element={<AppShell />}>
+            <Route path="/" element={<Dashboard />} />
+          </Route>
+        </Route>
 
         <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
           <Route path="/urge" element={<PlanGate feature="urge_mode"><UrgeEmergency /></PlanGate>} />
@@ -83,7 +92,6 @@ const AuthenticatedApp = () => {
           <Route path="/review" element={<PlanGate feature="weekly_review"><WeeklyReview /></PlanGate>} />
 
           <Route element={<AppShell />}>
-            <Route path="/" element={<Dashboard />} />
             <Route path="/journal" element={<Journal />} />
             <Route path="/coach" element={<PlanGate feature="ai_coach"><Coach /></PlanGate>} />
             <Route path="/blocking" element={<PlanGate feature="blocking"><Blocking /></PlanGate>} />
