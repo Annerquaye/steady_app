@@ -262,7 +262,7 @@ export default function Onboarding() {
     // the profile is created from these answers right after signup.
     if (isGuest) {
       saveGuestOnboarding(data);
-      navigate('/pricing');
+      navigate('/onboarding/save');
       return;
     }
     const motIds = Array.isArray(data.motivation) ? data.motivation : [data.motivation];
